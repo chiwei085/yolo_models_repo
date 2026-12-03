@@ -12,3 +12,6 @@ wheels/
 # Model artifacts and exports
 models/*.pt
 *.pt
+
+# Exported models are published as release assets, not committed
+exports/onnx/*.onnx

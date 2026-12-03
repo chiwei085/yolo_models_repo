@@ -122,9 +122,22 @@ yolo-export-onnx --model yolo11n-pose
 - 錯誤摘要直接輸出到 stderr
 - 若有指定 `--log-file`，同一份內容也會寫進檔案
 
-## 直接下載這個 repo 已匯出的 ONNX
+## 下載已匯出的 ONNX 模型
+
+匯出的模型放在 [releases](https://github.com/chiwei085/yolo_models_repo/releases) 的附件，不進版本庫。每個 release 都附有
+`SHA256SUMS`。
 
 ```bash
-wget -O model.onnx \
-  "https://github.com/chiwei085/yolo_models_repo/raw/refs/heads/master/exports/onnx/yolov8n_img640_static_opset13.onnx"
+wget https://github.com/chiwei085/yolo_models_repo/releases/download/yolov8n-8.4.21/yolov8n.onnx
 ```
+
+`yolov8n-8.4.21` 這個 release 包含各任務的 `yolov8n` 匯出檔
+（`yolov8n.onnx`、`yolov8n-cls.onnx`、`yolov8n-seg.onnx`、`yolov8n-pose.onnx`、
+`yolov8n-obb.onnx`），以 Ultralytics 8.4.21 匯出。
+
+## 授權
+
+[AGPL-3.0](LICENSE)。這個工具建立在
+[Ultralytics](https://github.com/ultralytics/ultralytics) 之上，release 裡的模型
+是 Ultralytics 預訓練權重的匯出檔；兩者都以 AGPL-3.0 發佈，這裡的所有內容也是。
+若模型需要其他授權條件，請見 [Ultralytics licensing](https://www.ultralytics.com/license)。

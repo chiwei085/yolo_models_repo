@@ -120,9 +120,23 @@ On failure:
 - the error summary is printed to stderr
 - if `--log-file` is set, the same error is written there
 
-## Download a pre-exported ONNX from this repo
+## Download pre-exported ONNX models
+
+Exported models are attached to the [releases](https://github.com/chiwei085/yolo_models_repo/releases), not committed to the
+repository. Each release carries a `SHA256SUMS` file.
 
 ```bash
-wget -O model.onnx \
-  "https://github.com/chiwei085/yolo_models_repo/raw/refs/heads/master/exports/onnx/yolov8n_img640_static_opset13.onnx"
+wget https://github.com/chiwei085/yolo_models_repo/releases/download/yolov8n-8.4.21/yolov8n.onnx
 ```
+
+The `yolov8n-8.4.21` release holds `yolov8n` exports for every task
+(`yolov8n.onnx`, `yolov8n-cls.onnx`, `yolov8n-seg.onnx`, `yolov8n-pose.onnx`,
+`yolov8n-obb.onnx`), made with Ultralytics 8.4.21.
+
+## License
+
+[AGPL-3.0](LICENSE). This tool is built on
+[Ultralytics](https://github.com/ultralytics/ultralytics), and the models in
+the releases are exports of Ultralytics' pretrained weights; both are
+published under AGPL-3.0, and so is everything here. If you need other terms
+for the models, see [Ultralytics licensing](https://www.ultralytics.com/license).
